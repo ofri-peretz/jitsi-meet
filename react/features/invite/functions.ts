@@ -799,7 +799,7 @@ export function hasMultipleNumbers(dialInNumbers?: { numbers: Object; } | string
 
     // eslint-disable-next-line no-confusing-arrow
     return Boolean(numbers && Object.values(numbers).map(a => Array.isArray(a) ? a.length : 0)
-        .reduce((a, b) => a + b) > 1);
+        .reduce((a, b) => a + b, 0) > 1);
 }
 
 /**
@@ -856,7 +856,11 @@ export function _decodeRoomURI(url: string) {
 
     // we want to decode urls when the do not contain space, ' ', which url encoded is %20
     if (roomUrl && !roomUrl.includes('%20')) {
-        roomUrl = decodeURI(roomUrl);
+        try {
+            roomUrl = decodeURI(roomUrl);
+        } catch {
+            return url;
+        }
     }
 
     // Handles a special case where the room name has % encoded, the decoded will have
